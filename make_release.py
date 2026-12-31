@@ -29,6 +29,7 @@ PACKAGE_FILES = [
     "plugin.json",
     "main.py",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
 ]
 DOWNLOAD_URL = (
