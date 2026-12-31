@@ -5,16 +5,15 @@ Translate a clicked word or a subtitle line in
 languages, without waiting for a LangPlayer update when a translation
 provider changes.
 
-Install it in LangPlayer under **Settings → Add-ons → Translation**. When it
-is installed, LangPlayer asks it first; if it cannot translate, LangPlayer's
-built-in translator is used instead. Removing or switching it off in
-Add-ons brings the built-in translator back. Offline dictionary packs and
-translations already shown keep working either way.
+Install it in LangPlayer under **Settings → Add-ons → Translation**.
+Translation is add-on only; there is no built-in translator. Offline
+dictionary packs and translations already shown keep working if this
+add-on is removed or switched off.
 
-**Privacy, in plain words:** this is an *online* add-on. The word or line
-being translated is sent over HTTPS to a free translation provider
-(Google's free endpoint first, then MyMemory) — that is how it gets the
-translation. Nothing else is sent: not your library, saved words, or
+**Privacy, in plain words:** this is an *online* add-on. The word or
+lines being translated are sent over HTTPS to a free translation
+provider — up to 10 subtitle lines together in one Google request, or a
+single word/line to Google first and then MyMemory. Nothing else is sent: not your library, saved words, or
 account data. If you do not want words or lines sent online, do not install
 this add-on; use offline dictionary packs instead.
 
@@ -26,12 +25,16 @@ nothing stays running and no memory is used while you watch.
 ```json
 {"action": "setup"}
 {"action": "translate", "text": "Hello, how are you?", "source": "en", "target": "bn"}
+{"action": "translateMany", "texts": ["Hello", "Good night"], "source": "en", "target": "bn"}
 ```
 
-Reply: `{"ok": true, "text": "..."}`. On failure (no internet, provider
-down or over its free limit) it replies
-`{"error": "translate", "message": "<plain-language text>"}` and LangPlayer
-falls back. A provider's warning/quota text is never returned as if it were
+Reply: `{"ok": true, "text": "..."}` for one line, or
+`{"ok": true, "texts": ["...", "..."]}` for a batch. Batch translation
+uses one Google request with a marker between lines and is accepted only
+when it splits back into exactly the same count in order. On failure
+(no internet, provider down, over its free limit, or a batch mismatch)
+it replies `{"error": "translate", "message": "<plain-language text>"}`
+and LangPlayer falls back to asking one line at a time. A provider's warning/quota text is never returned as if it were
 the translation.
 
 ## Development
