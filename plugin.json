@@ -1,20 +1,45 @@
 {
-    "apiVersion": 1,
-    "author": "Palash",
-    "batchTranslate": true,
-    "entry": {
-        "file": "main.py",
-        "type": "python"
-    },
-    "help": "Translate words and subtitle lines online. Up to 10 subtitle lines can be sent together to Google in one request; a single word or line may use Google or MyMemory.",
-    "homepage": "https://github.com/profile-palash/langplayer-plugin-translate",
-    "hosts": [],
-    "id": "translate-online",
-    "name": "Online translation",
-    "permissions": [
-        "network"
-    ],
-    "type": "translate",
-    "updateUrl": "https://raw.githubusercontent.com/profile-palash/langplayer-plugin-translate/main/latest.json",
-    "version": "1.1.0"
+  "aliases": [],
+  "apiVersion": 1,
+  "authCapability": {
+    "type": "none",
+    "userKey": false
+  },
+  "author": "Palash",
+  "batchTranslate": true,
+  "capabilities": [
+    "translate",
+    "batch-translate",
+    "online"
+  ],
+  "category": "Translation",
+  "entry": {
+    "file": "main.py",
+    "type": "python"
+  },
+  "help": "Translate words and subtitle lines online. Up to 10 subtitle lines can be sent together to Google in one request; a single word or line may use Google or MyMemory.",
+  "homepage": "https://github.com/profile-palash/langplayer-plugin-translate",
+  "hosts": [],
+  "id": "translate-online",
+  "languagePairs": [
+    [
+      "*",
+      "*"
+    ]
+  ],
+  "languages": [
+    "*"
+  ],
+  "manifestVersion": 2,
+  "name": "Online translation",
+  "permissions": [
+    "network"
+  ],
+  "replaces": [],
+  "settings": [],
+  "settingsSchemaVersion": 2,
+  "setup": true,
+  "type": "translate",
+  "updateUrl": "https://raw.githubusercontent.com/profile-palash/langplayer-plugin-translate/main/latest.json",
+  "version": "1.1.1"
 }

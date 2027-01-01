@@ -49,3 +49,10 @@ python3 make_release.py              # release zip + latest.json
 
 MIT — see `LICENSE`. The translation providers are third-party services;
 their terms apply to the requests this add-on makes.
+
+## Add-on contract
+
+`plugin.json` declares this add-on's category, capabilities,
+languages/hosts, sign-in needs, setup and settings schema version 2
+for LangPlayer's pluggable add-on core. The older fields stay, so
+LangPlayer 0.1.16 keeps working with it.
